@@ -44,7 +44,7 @@
   padding: 30px 34px;
   border-radius: 24px;
   background:
-    linear-gradient(135deg, rgba(0, 135, 81, 0.92) 0%, rgba(0, 86, 91, 0.94) 45%, rgba(0, 37, 97, 0.96) 100%),
+    linear-gradient(135deg, rgba(0, 37, 97, 0.96) 0%, rgba(0, 86, 91, 0.94) 55%, rgba(0, 135, 81, 0.92) 100%),
     url('/img/produtos/seguranca-banner.jpg') center/cover no-repeat;
   border: 1px solid rgba(26, 184, 221, 0.38);
   box-shadow: 0 18px 44px rgba(0, 23, 64, 0.24);

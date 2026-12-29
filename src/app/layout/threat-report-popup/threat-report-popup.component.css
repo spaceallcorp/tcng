@@ -11,7 +11,7 @@
   bottom: 22px;
   z-index: 2500;
   width: min(360px, calc(100vw - 32px));
-  background: var(--tcng-predominant-gradient, linear-gradient(135deg, #008751 0%, #00565b 45%, #002561 100%));
+  background: linear-gradient(135deg, #002561 0%, #00565b 55%, #008751 100%);
   border: 1px solid rgba(26, 184, 221, 0.45);
   border-radius: 18px;
   box-shadow: 0 18px 44px rgba(0, 23, 64, 0.42);
@@ -176,7 +176,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 18px 24px;
-  background: var(--tcng-predominant-gradient, linear-gradient(135deg, #008751 0%, #00565b 45%, #002561 100%));
+  background: linear-gradient(135deg, #002561 0%, #00565b 55%, #008751 100%);
   color: #ffffff;
 }
 
