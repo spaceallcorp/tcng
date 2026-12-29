@@ -1,0 +1,65 @@
+name: Exposed credential
+description: Record a credential exposure and its rotation (ISO/IEC 27001 A.5.17, A.8.32)
+title: "SEC: "
+labels: ["security", "incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when a credential may have been exposed in source,
+        history, logs, build output or a public repository. Follow
+        `docs/CREDENTIALS_MIGRATION_PLAYBOOK.md` and never paste the value.
+
+  - type: textarea
+    id: exposure
+    attributes:
+      label: What was exposed
+      description: Provider, credential type, where it appeared (file/branch/history) and for how long.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: classification
+    attributes:
+      label: Classification
+      options:
+        - Server secret (must rotate immediately)
+        - Provider API key (rotate and restrict)
+        - Public client identifier (review restrictions)
+        - Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: containment
+    attributes:
+      label: Containment
+      description: Secret created, code removed, deploy result, old credential revoked.
+    validations:
+      required: true
+
+  - type: textarea
+    id: rotation
+    attributes:
+      label: Rotation evidence
+      description: Provider console steps, new restrictions (referrers/origins/API allowlist), revocation confirmation. No values.
+    validations:
+      required: true
+
+  - type: textarea
+    id: residual
+    attributes:
+      label: Residual risk
+      description: History still contains the old value? Forks/caches? App Check/rules status? Owner and due date.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmations
+      options:
+        - label: The credential value is not included anywhere in this issue.
+          required: true
+        - label: Rotation (not just deletion) is planned or complete.
+          required: true

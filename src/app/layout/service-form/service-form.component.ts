@@ -5,6 +5,7 @@ import { CommonModule } from '@angular/common';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import emailjs, { type EmailJSResponseStatus } from '@emailjs/browser';
+import { environment } from '../../../environments/environment';
 declare var UIkit: any;
 
 @Component({
@@ -96,9 +97,12 @@ export class ServiceFormComponent {
 };
     console.log('Submitting form data:', formData);
 
-    emailjs.send('service_9il6xco', 'template_m8oz3tg', formData, {
-      publicKey: 'F-p5Ny3ufMaRfCSgR'
-    })
+    emailjs.send(
+      (environment as any).emailjs.services.servicos,
+      (environment as any).emailjs.templates.servico,
+      formData,
+      { publicKey: (environment as any).emailjs.publicKeys.servicos }
+    )
       .then(() => {
         console.log('SUCCESS');
         UIkit.modal('#loading-modal').hide();

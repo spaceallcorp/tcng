@@ -1,75 +1,181 @@
-import { Component, inject, AfterViewInit } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Inject,
+  OnDestroy,
+  OnInit,
+  PLATFORM_ID,
+  ViewChild,
+  signal,
+} from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Ad2Component } from '../../layout/ad2/ad2.component';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
-import { TranslateService, TranslatePipe } from '@ngx-translate/core';
-
-declare const UIkit: any;
+import {
+  ReportLanguage,
+  ThreatReportPopupComponent,
+} from '../../layout/threat-report-popup/threat-report-popup.component';
 
 @Component({
   selector: 'app-seguranca',
-  imports: [RouterLink, Ad2Component, MenuComponent, RodapeComponent, TranslatePipe],
+  standalone: true,
+  imports: [
+    RouterLink,
+    Ad2Component,
+    MenuComponent,
+    RodapeComponent,
+    TranslatePipe,
+    ThreatReportPopupComponent,
+  ],
   templateUrl: './seguranca.component.html',
-  styleUrl: './seguranca.component.css'
+  styleUrl: './seguranca.component.css',
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class SegurancaComponent implements AfterViewInit {
-  private switcher: any;
-  private translate = inject(TranslateService);
-  private route = inject(ActivatedRoute);
+export class SegurancaComponent implements OnInit, OnDestroy {
+  @ViewChild(ThreatReportPopupComponent)
+  threatReportPopup?: ThreatReportPopupComponent;
 
-  constructor() {
-    this.translate.setDefaultLang('pt');
-    this.translate.use(this.translate.currentLang || 'pt');
+  private readonly isBrowser: boolean;
+  private readonly slideDurationMs = 8000;
+  private readonly totalSlides = 2;
+
+  readonly activeSlide = signal(0);
+  readonly activeLayer = signal(0);
+
+  private slideTimer?: ReturnType<typeof setTimeout>;
+  private isMousePaused = false;
+  private isTabHidden = false;
+  private touchStartX = 0;
+  private visibilityListener?: () => void;
+
+  constructor(@Inject(PLATFORM_ID) platformId: object) {
+    this.isBrowser = isPlatformBrowser(platformId);
   }
 
-  ngAfterViewInit(): void {
-    this.switcher = UIkit.switcher('.segmented-tabs') || UIkit.switcher('.timeline-content');
+  ngOnInit(): void {
+    if (!this.isBrowser) return;
 
-    this.route.fragment.subscribe(fragment => {
-      if (!fragment) return;
-
-      switch (fragment) {
-        case 'cleanpipe':
-          this.switchTab(0);
-          break;
-        case 'origin-protection':
-          this.switchTab(1);
-          break;
-        case 'app-protection':
-          this.switchTab(2);
-          break;
-        case 'dns-protection':
-          this.switchTab(3);
-          break;
+    this.isTabHidden = document.hidden;
+    this.visibilityListener = () => {
+      this.isTabHidden = document.hidden;
+      if (this.isTabHidden) {
+        this.clearSlideTimer();
+      } else {
+        this.scheduleNextSlide();
       }
-
-      setTimeout(() => {
-        const target = document.getElementById(fragment);
-        if (target) {
-          const headerOffset = 180;
-          const elementPosition = target.getBoundingClientRect().top + window.scrollY;
-          const offsetPosition = elementPosition - headerOffset;
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth'
-          });
-        }
-      }, 100);
-    });
+    };
+    document.addEventListener('visibilitychange', this.visibilityListener);
+    this.scheduleNextSlide();
   }
 
-  switchTab(tabIndex: number) {
-    if (!this.switcher) {
-      this.switcher = UIkit.switcher('.segmented-tabs') || UIkit.switcher('.timeline-content');
-    }
-    if (this.switcher) {
-      this.switcher.show(tabIndex);
+  ngOnDestroy(): void {
+    this.clearSlideTimer();
+    if (this.isBrowser && this.visibilityListener) {
+      document.removeEventListener('visibilitychange', this.visibilityListener);
+      this.visibilityListener = undefined;
     }
   }
 
-  useLanguage(language: string): void {
-    this.translate.use(language);
+  private clearSlideTimer(): void {
+    if (this.slideTimer) {
+      clearTimeout(this.slideTimer);
+      this.slideTimer = undefined;
+    }
+  }
+
+  private scheduleNextSlide(): void {
+    this.clearSlideTimer();
+    if (!this.isBrowser || this.isMousePaused || this.isTabHidden) {
+      return;
+    }
+    this.slideTimer = setTimeout(() => {
+      this.activeSlide.update((current) => (current + 1) % this.totalSlides);
+      this.scheduleNextSlide();
+    }, this.slideDurationMs);
+  }
+
+  goToSlide(index: number): void {
+    const normalized = ((index % this.totalSlides) + this.totalSlides) % this.totalSlides;
+    this.activeSlide.set(normalized);
+    this.scheduleNextSlide();
+  }
+
+  nextSlide(): void {
+    this.goToSlide(this.activeSlide() + 1);
+  }
+
+  prevSlide(): void {
+    this.goToSlide(this.activeSlide() - 1);
+  }
+
+  onHeroPointerEnter(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') {
+      this.isMousePaused = true;
+      this.clearSlideTimer();
+    }
+  }
+
+  onHeroPointerLeave(event: PointerEvent): void {
+    if (event.pointerType === 'mouse') {
+      this.isMousePaused = false;
+      this.scheduleNextSlide();
+    }
+  }
+
+  onHeroKeydown(event: KeyboardEvent): void {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      this.prevSlide();
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      this.nextSlide();
+    }
+  }
+
+  onTouchStart(event: TouchEvent): void {
+    if (event.touches.length > 0) {
+      this.touchStartX = event.touches[0].clientX;
+    }
+  }
+
+  onTouchEnd(event: TouchEvent): void {
+    if (event.changedTouches.length === 0) return;
+    const deltaX = event.changedTouches[0].clientX - this.touchStartX;
+    if (Math.abs(deltaX) > 45) {
+      if (deltaX < 0) {
+        this.nextSlide();
+      } else {
+        this.prevSlide();
+      }
+    }
+  }
+
+  selectLayer(index: number): void {
+    this.activeLayer.set(index);
+  }
+
+  scrollToSection(sectionId: string): void {
+    if (!this.isBrowser) return;
+    const target = document.getElementById(sectionId);
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  openReportPopup(source: string, lang: ReportLanguage): void {
+    if (this.isBrowser) {
+      const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+      if (typeof w.gtag === 'function') {
+        w.gtag('event', 'threat_report_cta_click', {
+          source,
+          page: '/security',
+          lang,
+        });
+      }
+    }
+    this.threatReportPopup?.open(source, lang);
   }
 }

@@ -1,0 +1,231 @@
+<app-menu></app-menu>
+
+<!-- 1. Conversion Hero -->
+<header class="sr-hero" role="banner">
+  <img
+    src="/img/produtos/seguranca-banner.jpg"
+    alt="Africa Cybersecurity Report DDoS Attacks 2026"
+    width="1920"
+    height="900"
+    fetchpriority="high"
+    decoding="sync"
+    class="sr-hero-bg" />
+  <div class="sr-hero-overlay" aria-hidden="true"></div>
+
+  <div class="uk-container sr-hero-inner">
+    <div class="sr-cobrand-row">
+      <img
+        src="/img/logo-tcng.png"
+        alt="TelCables Nigeria"
+        width="190"
+        height="46"
+        decoding="async"
+        class="sr-cobrand-logo" />
+      <span class="sr-cobrand-sep" aria-hidden="true"></span>
+      <img
+        src="/img/shields2africa-white.png"
+        alt="Shields2Africa"
+        width="500"
+        height="281"
+        decoding="async"
+        class="sr-cobrand-logo" />
+    </div>
+
+    <span class="sr-edition-pill">SHIELDS2AFRICA &middot; 2026 EDITION</span>
+
+    <h1 class="sr-hero-title">{{ 'tr.report.title' | translate }}</h1>
+    <p class="sr-hero-subtitle">{{ 'tr.report.subtitle' | translate }}</p>
+
+    <div class="sr-chips-row">
+      <span class="sr-chip">
+        <strong>{{ 'tr.pillar1.title' | translate }}</strong> &mdash; {{ 'tr.pillar1.sub' | translate }}
+      </span>
+      <span class="sr-chip">
+        <strong>{{ 'tr.pillar2.title' | translate }}</strong> &mdash; {{ 'tr.pillar2.sub' | translate }}
+      </span>
+      <span class="sr-chip">
+        <strong>{{ 'tr.pillar3.title' | translate }}</strong> &mdash; {{ 'tr.pillar3.sub' | translate }}
+      </span>
+    </div>
+
+    <div class="sr-hero-ctas">
+      <a
+        [href]="pdfUrlEn"
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        class="sr-btn-primary"
+        (click)="trackDownload('en', 'hero')">
+        {{ 'sr.cta.download_en' | translate }}
+      </a>
+      <a
+        [href]="pdfUrlPt"
+        target="_blank"
+        rel="noopener noreferrer"
+        download
+        class="sr-btn-secondary"
+        (click)="trackDownload('pt', 'hero')">
+        {{ 'sr.cta.download_pt' | translate }}
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- 2. Key Metrics Strip (3 Metrics on light background) -->
+<section class="sr-metrics-strip" [attr.aria-label]="'sr.metrics.aria' | translate">
+  <div class="uk-container">
+    <div class="sr-metrics-grid">
+      <div class="sr-metric-card">
+        <span class="sr-metric-val">3 Markets</span>
+        <span class="sr-metric-lbl">{{ 'tr.pillar1.sub' | translate }}</span>
+      </div>
+      <div class="sr-metric-card">
+        <span class="sr-metric-val">L3/L4 &amp; L7</span>
+        <span class="sr-metric-lbl">{{ 'sr.metrics.layers_sub' | translate }}</span>
+      </div>
+      <div class="sr-metric-card">
+        <span class="sr-metric-val">24/7/365</span>
+        <span class="sr-metric-lbl">{{ 'sr.metrics.soc_sub' | translate }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. 2-Column Teaser Section: Inside the Full 2026 Report -->
+<section class="sr-teaser-section">
+  <div class="uk-container">
+    <div class="sr-teaser-grid">
+      <!-- Left Column -->
+      <div class="sr-teaser-left">
+        <div class="sr-dark-brand-badge">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="126"
+            height="28"
+            decoding="async"
+            class="sr-badge-logo" />
+          <span class="sr-cobrand-sep" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="sr-badge-logo" />
+        </div>
+
+        <span class="sr-eyebrow">{{ 'sr.teaser.eyebrow' | translate }}</span>
+        <h2 class="sr-section-title">{{ 'sr.teaser.title' | translate }}</h2>
+        <p class="sr-teaser-copy">{{ 'sr.teaser.context' | translate }}</p>
+
+        <div class="sr-map-card">
+          <img
+            src="/img/redewioccmapa2025.png"
+            alt="TelCables Nigeria &amp; Angola Cables African Backbone Network Map"
+            width="800"
+            height="500"
+            loading="lazy"
+            decoding="async"
+            class="sr-map-img" />
+        </div>
+      </div>
+
+      <!-- Right Column: 4 Numbered Chapters -->
+      <div class="sr-teaser-right">
+        <div class="sr-chapters-list">
+          <article class="sr-chapter-card">
+            <span class="sr-chapter-num">01</span>
+            <div>
+              <h3 class="sr-chapter-title">{{ 'sr.ch1.title' | translate }}</h3>
+              <p class="sr-chapter-desc">{{ 'sr.ch1.desc' | translate }}</p>
+            </div>
+          </article>
+
+          <article class="sr-chapter-card">
+            <span class="sr-chapter-num">02</span>
+            <div>
+              <h3 class="sr-chapter-title">{{ 'sr.ch2.title' | translate }}</h3>
+              <p class="sr-chapter-desc">{{ 'sr.ch2.desc' | translate }}</p>
+            </div>
+          </article>
+
+          <article class="sr-chapter-card">
+            <span class="sr-chapter-num">03</span>
+            <div>
+              <h3 class="sr-chapter-title">{{ 'sr.ch3.title' | translate }}</h3>
+              <p class="sr-chapter-desc">{{ 'sr.ch3.desc' | translate }}</p>
+            </div>
+          </article>
+
+          <article class="sr-chapter-card">
+            <span class="sr-chapter-num">04</span>
+            <div>
+              <h3 class="sr-chapter-title">{{ 'sr.ch4.title' | translate }}</h3>
+              <p class="sr-chapter-desc">{{ 'sr.ch4.desc' | translate }}</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="sr-lock-banner">
+          <span uk-icon="icon: lock; ratio: 1.1" class="sr-lock-icon" aria-hidden="true"></span>
+          <p>{{ 'sr.teaser.lock_note' | translate }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Final CTA Card -->
+<section class="sr-final-cta-section">
+  <div class="uk-container">
+    <div class="sr-final-card">
+      <div class="sr-cobrand-row">
+        <img
+          src="/img/logo-tcng.png"
+          alt="TelCables Nigeria"
+          width="136"
+          height="32"
+          decoding="async"
+          class="sr-badge-logo" />
+        <span class="sr-cobrand-sep" aria-hidden="true"></span>
+        <img
+          src="/img/shields2africa-white.png"
+          alt="Shields2Africa"
+          width="500"
+          height="281"
+          decoding="async"
+          class="sr-badge-logo" />
+      </div>
+
+      <h2 class="sr-final-title">{{ 'sr.final.title' | translate }}</h2>
+      <p class="sr-final-desc">{{ 'sr.final.desc' | translate }}</p>
+
+      <div class="sr-final-actions">
+        <a
+          [href]="pdfUrlEn"
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+          class="sr-btn-primary"
+          (click)="trackDownload('en', 'final_cta')">
+          {{ 'sr.cta.download_en' | translate }}
+        </a>
+        <a
+          [href]="pdfUrlPt"
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+          class="sr-btn-secondary"
+          (click)="trackDownload('pt', 'final_cta')">
+          {{ 'sr.cta.download_pt' | translate }}
+        </a>
+        <a routerLink="/security" class="sr-back-link">
+          &larr; {{ 'sr.final.back_security' | translate }}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<app-rodape></app-rodape>

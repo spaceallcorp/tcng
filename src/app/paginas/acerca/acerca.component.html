@@ -207,19 +207,19 @@
             <!-- Laura Carneiro -->
 
 
-            <!-- Rui Faria -->
+            <!-- Carlos Alexandre Dias Ferraz -->
             <div>
                 <div style="background-color: white; border-radius: 20px;"
                     class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
-                    data-src="img/equipa/babatunde.png" uk-img>
+                    data-src="img/equipa/carlos-ferraz.png" uk-img>
                     <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
                         class="uk-padding gradiente-nome-equipa uk-border-rounded">
-                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.babatunde.name" |
+                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.carlos_ferraz.name" |
                             translate }}</b>
                         <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
-                            "equipa.babatunde.position" | translate }}</p>
+                            "equipa.carlos_ferraz.position" | translate }}</p>
                         <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
-                            type="button" uk-toggle="target: #modal-babatunde">{{ "equipa.bio_button" | translate
+                            type="button" uk-toggle="target: #modal-carlos">{{ "equipa.bio_button" | translate
                             }}</button>
                     </div>
                 </div>
@@ -269,9 +269,22 @@
             </div>
 
 
-            <!-- Sergio Pozuelo -->
+            <!-- Babatunde Adeoye -->
             <div>
-
+                <div style="background-color: white; border-radius: 20px;"
+                    class="uk-height-large uk-flex uk-flex-bottom uk-flex-middle uk-background-cover uk-light uk-border-rounded"
+                    data-src="img/equipa/babatunde.png" uk-img>
+                    <div style="border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;"
+                        class="uk-padding gradiente-nome-equipa uk-border-rounded">
+                        <b style="font-size: 18px; color: white; border-radius: 30px;">{{ "equipa.babatunde.name" |
+                            translate }}</b>
+                        <p style="color:rgba(40, 193, 253, 1); border-radius: 30px" class="uk-text-left">{{
+                            "equipa.babatunde.position" | translate }}</p>
+                        <button class="uk-button uk-button-default uk-margin-remove uk-button-small uk-border-rounded"
+                            type="button" uk-toggle="target: #modal-babatunde">{{ "equipa.bio_button" | translate
+                            }}</button>
+                    </div>
+                </div>
             </div>
         </div>
 
@@ -309,6 +322,20 @@
         <div class="uk-margin-medium-top">
             {{ "conectar-texto" | translate }} <a target="_blank"
                 href="https://www.linkedin.com/in/jonadab-brown-b7b32066"><img src="img/social-icons/linkedin.png"> </a>
+        </div>
+    </div>
+</div>
+
+<div id="modal-carlos" uk-modal>
+    <div style="border-radius: 20px" class="uk-modal-dialog uk-modal-body">
+        <h2 class="uk-modal-title"><b>{{ "equipa.carlos_ferraz.name" | translate }}</b></h2>
+        <p class="uk-margin-small-top" style="text-align: justify;"
+            [innerHTML]="'equipa.carlos_ferraz.bio' | translate"></p>
+        <button class="uk-modal-close-default" type="button" uk-close></button>
+        <div class="uk-margin-medium-top">
+            {{ "conectar-texto" | translate }} <a target="_blank"
+                href="https://www.linkedin.com/in/carlos-alexandre-dias-ferraz-3a650024/"><img
+                    src="img/social-icons/linkedin.png"> </a>
         </div>
     </div>
 </div>

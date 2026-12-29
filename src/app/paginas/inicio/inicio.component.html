@@ -1,10 +1,67 @@
 <app-menu></app-menu>
 <app-slider></app-slider>
 
+<!-- Threat Report 2026 Campaign Banner (immediately below Hero) -->
+<section class="home-report-section" [attr.aria-label]="'tr.report.title' | translate">
+  <div class="uk-container">
+    <div class="home-report-card">
+      <div class="home-report-left">
+        <div class="home-report-brand-row">
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="home-report-s2a-logo" />
+          <span class="home-report-pill">SHIELDS2AFRICA &middot; TELCABLES NIGERIA</span>
+        </div>
+
+        <h2 class="home-report-title">{{ 'tr.report.title' | translate }}</h2>
+        <p class="home-report-subtitle">{{ 'tr.report.subtitle' | translate }}</p>
+
+        <div class="home-report-chips">
+          <span class="home-report-chip">
+            <strong>{{ 'tr.pillar1.title' | translate }}</strong> &mdash; {{ 'tr.pillar1.sub' | translate }}
+          </span>
+          <span class="home-report-chip">
+            <strong>{{ 'tr.pillar2.title' | translate }}</strong> &mdash; {{ 'tr.pillar2.sub' | translate }}
+          </span>
+          <span class="home-report-chip">
+            <strong>{{ 'tr.pillar3.title' | translate }}</strong> &mdash; {{ 'tr.pillar3.sub' | translate }}
+          </span>
+        </div>
+      </div>
+
+      <div class="home-report-right">
+        <div class="home-report-ctas">
+          <button
+            type="button"
+            class="home-report-btn-primary"
+            (click)="openReportPopup('en')">
+            {{ 'tr.banner.cta_en' | translate }}
+          </button>
+          <button
+            type="button"
+            class="home-report-btn-secondary"
+            (click)="openReportPopup('pt')">
+            {{ 'tr.banner.cta_pt' | translate }}
+          </button>
+        </div>
+        <a routerLink="/security/report" class="home-report-highlights-link">
+          {{ 'tr.banner.see_highlights' | translate }} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 <app-angolacables></app-angolacables>
 
 <div>
-    <hr style="border: none; height: 8px; background: linear-gradient(90deg, #008751 0%, #1AB8DD 50%, #002561 100%); margin: 20px 0; width: 100%; border-radius: 4px;">
+  <hr style="border: none; height: 8px; background: linear-gradient(90deg, #008751 0%, #1AB8DD 50%, #002561 100%); margin: 20px 0; width: 100%; border-radius: 4px;">
 </div>
 
 <app-rodape></app-rodape>
+
+<app-threat-report-popup page="/" [autoLaunch]="true"></app-threat-report-popup>

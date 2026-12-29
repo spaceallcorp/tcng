@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { TranslateService } from '@ngx-translate/core';
 import emailjs, { type EmailJSResponseStatus } from '@emailjs/browser';
+import { environment } from '../../../environments/environment';
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
@@ -47,9 +48,12 @@ export class ContactoComponent {
 
     const formData = this.contactForm.value;
 
-    emailjs.send('service_hxge11t', 'template_k8beyqd', formData, {
-      publicKey: '8zvRzqg96H44z9txo'
-    })
+    emailjs.send(
+      environment.emailjs.services.contacto,
+      environment.emailjs.templates.contacto,
+      formData,
+      { publicKey: environment.emailjs.publicKeys.contacto }
+    )
       .then(() => {
         console.log('SUCESSO');
         window.alert('Mensagem enviada com sucesso! 🎉');

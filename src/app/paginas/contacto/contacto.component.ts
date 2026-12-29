@@ -4,6 +4,7 @@ import { TranslateDirective, TranslatePipe } from '@ngx-translate/core';
 import { MenuComponent } from '../../layout/menu/menu.component';
 import { RodapeComponent } from '../../layout/rodape/rodape.component';
 import emailjs, { type EmailJSResponseStatus } from '@emailjs/browser';
+import { environment } from '../../../environments/environment';
 
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 declare var UIkit: any;
@@ -139,9 +140,12 @@ sanitizePhoneInput() {
 
     const formData = this.contactForm.value;
 
-    emailjs.send('service_9il6xco', 'template_xzxuf3r', formData, {
-      publicKey: 'F-p5Ny3ufMaRfCSgR'
-    })
+    emailjs.send(
+      (environment as any).emailjs.services.servicos,
+      (environment as any).emailjs.templates.contactoPagina,
+      formData,
+      { publicKey: (environment as any).emailjs.publicKeys.servicos }
+    )
       .then(() => {
         console.log('SUCESSO');
         UIkit.modal('#loading-modal').hide();

@@ -13,5 +13,9 @@
   ],
   "include": [
     "src/**/*.d.ts"
+  ],
+  "types": [
+    "@angular/localize",
+    "environment"
   ]
 }

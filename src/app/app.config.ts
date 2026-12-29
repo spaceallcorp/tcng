@@ -7,6 +7,7 @@ import { routes } from "./app.routes";
 import { HttpClient, provideHttpClient } from "@angular/common/http";
 import { TranslateLoader, provideTranslateService } from "@ngx-translate/core";
 import { TranslateHttpLoader } from "@ngx-translate/http-loader";
+import { environment } from "../environments/environment";
 
 const httpLoaderFactory: (http: HttpClient) => TranslateHttpLoader = (http: HttpClient) =>
     new TranslateHttpLoader(http, "./i18n/", ".json");
@@ -30,19 +31,19 @@ export const appConfig: ApplicationConfig = {
             }
         }),
         provideAuth0({
-            domain: 'dev-w75eqy38x7tfovk2.us.auth0.com',
-            clientId: 'QCtjjr4fUToPkTlXblQJvaAQb1rkLrTh',
+            domain: ((environment as any).auth0 && (environment as any).auth0.domain) || 'dev-tenant.us.auth0.com',
+            clientId: ((environment as any).auth0 && (environment as any).auth0.clientId) || 'YOUR_DEV_AUTH0_CLIENT_ID',
             authorizationParams: {
                 redirect_uri: window.location.origin
             },
         }),
         provideFirebaseApp(() => initializeApp({
-            apiKey: "AIzaSyBMBs9qU1vDwl4hYYFgd1tJk3rYSZ2qdnE",
-            authDomain: "acsa-458213.firebaseapp.com",
-            projectId: "acsa-458213",
-            storageBucket: "acsa-458213.firebasestorage.app",
-            messagingSenderId: "363516187651",
-            appId: "1:363516187651:web:a5241923f5ecd265dbaa36"
+            apiKey: ((environment as any).firebase && (environment as any).firebase.apiKey) || 'test-firebase-api-key',
+            authDomain: ((environment as any).firebase && (environment as any).firebase.authDomain) || 'test-project.firebaseapp.com',
+            projectId: ((environment as any).firebase && (environment as any).firebase.projectId) || 'test-project',
+            storageBucket: ((environment as any).firebase && (environment as any).firebase.storageBucket) || 'test-project.appspot.com',
+            messagingSenderId: ((environment as any).firebase && (environment as any).firebase.messagingSenderId) || '000000000000',
+            appId: ((environment as any).firebase && (environment as any).firebase.appId) || '1:000000000000:web:test'
         })),
         provideFirestore(() => getFirestore())
     ],

@@ -1,454 +1,401 @@
 <app-menu></app-menu>
 
-<!-- Enhanced Hero Section -->
-<header class="service-hero" role="banner">
-  <div class="hero-overlay"></div>
-  <div class="hero-content">
-    <div class="uk-container">
-      <div class="hero-badge-wrapper">
-        <span class="hero-badge">
-          <span uk-icon="icon: lock; ratio: 0.85" class="badge-icon"></span>
-          {{ 'seguranca_titulo_pagina' | translate }}
-        </span>
+<!-- 1. Native Angular Signals Hero Slideshow (2 Slides) -->
+<header
+  class="sec-hero"
+  role="region"
+  aria-roledescription="carousel"
+  [attr.aria-label]="'sec.hero.aria' | translate"
+  tabindex="0"
+  (pointerenter)="onHeroPointerEnter($event)"
+  (pointerleave)="onHeroPointerLeave($event)"
+  (keydown)="onHeroKeydown($event)"
+  (touchstart)="onTouchStart($event)"
+  (touchend)="onTouchEnd($event)">
+
+  <img
+    src="/img/produtos/seguranca-banner.jpg"
+    alt="TelCables Nigeria Cybersecurity Infrastructure"
+    width="1920"
+    height="900"
+    fetchpriority="high"
+    decoding="sync"
+    class="sec-hero-bg" />
+  <div class="sec-hero-overlay" aria-hidden="true"></div>
+
+  <ul class="sec-hero-slideshow-items">
+    <!-- Slide 1: Africa Cybersecurity Report 2026 -->
+    <li
+      class="sec-slide"
+      [class.is-active]="activeSlide() === 0"
+      [attr.aria-hidden]="activeSlide() !== 0"
+      [attr.inert]="activeSlide() !== 0 ? '' : null">
+      <div class="uk-container sec-slide-inner">
+        <div class="sec-cobrand-row">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="136"
+            height="32"
+            decoding="async"
+            class="sec-cobrand-logo" />
+          <span class="sec-cobrand-sep" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="sec-cobrand-logo" />
+          <span class="sec-pill">SHIELDS2AFRICA &middot; TELCABLES NIGERIA</span>
+        </div>
+
+        <h1 class="sec-hero-title">{{ 'tr.report.title' | translate }}</h1>
+        <p class="sec-hero-subtitle">{{ 'tr.report.subtitle' | translate }}</p>
+
+        <div class="sec-hero-actions">
+          <a routerLink="/security/report" class="sec-btn-primary">
+            {{ 'sec.slide1.cta_report' | translate }} &rarr;
+          </a>
+          <div class="sec-quick-report">
+            <span class="sec-quick-label">{{ 'sec.slide1.get_report' | translate }}</span>
+            <button
+              type="button"
+              class="sec-btn-lang"
+              (click)="openReportPopup('security_hero_slide1', 'en')">
+              EN
+            </button>
+            <button
+              type="button"
+              class="sec-btn-lang"
+              (click)="openReportPopup('security_hero_slide1', 'pt')">
+              PT
+            </button>
+          </div>
+        </div>
+
+        <div class="sec-trust-row">
+          <span class="sec-trust-item">
+            <strong>{{ 'tr.pillar1.title' | translate }}</strong> &mdash; {{ 'tr.pillar1.sub' | translate }}
+          </span>
+          <span class="sec-trust-item">
+            <strong>{{ 'tr.pillar2.title' | translate }}</strong> &mdash; {{ 'tr.pillar2.sub' | translate }}
+          </span>
+          <span class="sec-trust-item">
+            <strong>{{ 'tr.pillar3.title' | translate }}</strong> &mdash; {{ 'tr.pillar3.sub' | translate }}
+          </span>
+        </div>
       </div>
-      <h1 class="hero-title">
-        {{ 'seguranca_subtitulo_parte1' | translate }}<br>
-        <span class="hero-highlight">{{ 'seguranca_subtitulo_parte2' | translate }}</span>
-      </h1>
-      <p class="hero-subtext">
-        Multi-terabit volumetric Anti-DDoS scrubbing, Web Application Firewalls (WAF), and Anycast DNS defenses safeguarding enterprise continuity across African and global networks.
-      </p>
-    </div>
+    </li>
+
+    <!-- Slide 2: Security Suite -->
+    <li
+      class="sec-slide"
+      [class.is-active]="activeSlide() === 1"
+      [attr.aria-hidden]="activeSlide() !== 1"
+      [attr.inert]="activeSlide() !== 1 ? '' : null">
+      <div class="uk-container sec-slide-inner">
+        <div class="sec-cobrand-row">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="136"
+            height="32"
+            decoding="async"
+            class="sec-cobrand-logo" />
+          <span class="sec-cobrand-sep" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="sec-cobrand-logo" />
+          <span class="sec-pill">ENTERPRISE CYBER DEFENSE</span>
+        </div>
+
+        <h2 class="sec-hero-title">{{ 'sec.slide2.title' | translate }}</h2>
+        <p class="sec-hero-subtitle">{{ 'sec.slide2.subtitle' | translate }}</p>
+
+        <div class="sec-hero-actions">
+          <button
+            type="button"
+            class="sec-btn-primary"
+            (click)="scrollToSection('security-services')">
+            {{ 'sec.slide2.cta_suite' | translate }}
+          </button>
+          <a routerLink="/service-contact" class="sec-btn-secondary">
+            {{ 'sec.slide2.cta_contact' | translate }}
+          </a>
+        </div>
+
+        <div class="sec-trust-row">
+          <span class="sec-trust-item">{{ 'sec.slide2.trust1' | translate }}</span>
+          <span class="sec-trust-item">{{ 'sec.slide2.trust2' | translate }}</span>
+          <span class="sec-trust-item">{{ 'sec.slide2.trust3' | translate }}</span>
+        </div>
+      </div>
+    </li>
+  </ul>
+
+  <!-- Circular Navigation Arrows -->
+  <button
+    type="button"
+    class="sec-nav-arrow sec-nav-prev"
+    (click)="prevSlide()"
+    [attr.aria-label]="'sec.hero.prev' | translate">
+    &#8249;
+  </button>
+  <button
+    type="button"
+    class="sec-nav-arrow sec-nav-next"
+    (click)="nextSlide()"
+    [attr.aria-label]="'sec.hero.next' | translate">
+    &#8250;
+  </button>
+
+  <!-- Centered Bottom Dots Capsule -->
+  <div class="sec-dots-capsule" role="tablist" [attr.aria-label]="'sec.hero.dots' | translate">
+    <button
+      type="button"
+      class="sec-dot"
+      role="tab"
+      [class.is-active]="activeSlide() === 0"
+      [attr.aria-selected]="activeSlide() === 0"
+      (click)="goToSlide(0)"
+      [attr.aria-label]="'sec.hero.dot1' | translate"></button>
+    <button
+      type="button"
+      class="sec-dot"
+      role="tab"
+      [class.is-active]="activeSlide() === 1"
+      [attr.aria-selected]="activeSlide() === 1"
+      (click)="goToSlide(1)"
+      [attr.aria-label]="'sec.hero.dot2' | translate"></button>
   </div>
 </header>
 
-<!-- Services Tabs & Showcase Section -->
-<section class="services-section">
+<!-- 2. Key Metrics Strip (4 Metrics) -->
+<section class="sec-metrics-strip" [attr.aria-label]="'sec.metrics.aria' | translate">
   <div class="uk-container">
-
-    <!-- Glassmorphic Segmented Tabs Navigation -->
-    <div class="tabs-nav-wrapper">
-      <div class="tabs-scroll-container">
-        <ul class="segmented-tabs" uk-switcher="connect: .timeline-content; animation: uk-animation-fade">
-          <li class="uk-active">
-            <a (click)="switchTab(0)" role="button" tabindex="0">
-              <span class="tab-icon" uk-icon="icon: shield; ratio: 0.9"></span>
-              <span>Clean Pipe - Anti-DDoS</span>
-            </a>
-          </li>
-          <li>
-            <a (click)="switchTab(1)" role="button" tabindex="0">
-              <span class="tab-icon" uk-icon="icon: server; ratio: 0.9"></span>
-              <span>Origin Protection</span>
-            </a>
-          </li>
-          <li>
-            <a (click)="switchTab(2)" role="button" tabindex="0">
-              <span class="tab-icon" uk-icon="icon: lock; ratio: 0.9"></span>
-              <span>Application Protection</span>
-            </a>
-          </li>
-          <li>
-            <a (click)="switchTab(3)" role="button" tabindex="0">
-              <span class="tab-icon" uk-icon="icon: world; ratio: 0.9"></span>
-              <span>DNS Protection</span>
-            </a>
-          </li>
-        </ul>
+    <div class="sec-metrics-grid">
+      <div class="sec-metric-item">
+        <span class="sec-metric-val">4 Layers</span>
+        <span class="sec-metric-lbl">{{ 'sec.metrics.layers' | translate }}</span>
+      </div>
+      <div class="sec-metric-item">
+        <span class="sec-metric-val">24/7/365</span>
+        <span class="sec-metric-lbl">{{ 'sec.metrics.soc' | translate }}</span>
+      </div>
+      <div class="sec-metric-item">
+        <span class="sec-metric-val">Always-On</span>
+        <span class="sec-metric-lbl">{{ 'sec.metrics.always_on' | translate }}</span>
+      </div>
+      <div class="sec-metric-item">
+        <span class="sec-metric-val">Anycast</span>
+        <span class="sec-metric-lbl">{{ 'sec.metrics.anycast' | translate }}</span>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- Content Switcher -->
-    <div class="timeline-content uk-switcher">
+<!-- 3. 2x2 Security Product Portfolio (No logo above header) -->
+<section id="security-services" class="sec-portfolio-section">
+  <div class="uk-container">
+    <div class="sec-section-head">
+      <span class="sec-eyebrow">{{ 'sec.portfolio.eyebrow' | translate }}</span>
+      <h2 class="sec-section-title">{{ 'sec.portfolio.title' | translate }}</h2>
+      <p class="sec-section-desc">{{ 'sec.portfolio.desc' | translate }}</p>
+    </div>
 
-      <!-- 1. Clean Pipe - Anti-DDoS -->
-      <article id="cleanpipe" class="service-card-panel scroll-target">
-        <div class="service-banner-media">
-          <img src="/img/servicos/security.png" alt="Clean Pipe Anti-DDoS Network Defense" class="banner-img">
-          <div class="banner-gradient"></div>
-          <div class="banner-label-pill">
-            <span uk-icon="icon: shield; ratio: 0.8"></span>
-            <span>Volumetric Terabit Scrubbing</span>
-          </div>
+    <div class="sec-portfolio-grid">
+      <article class="sec-product-card">
+        <div class="sec-product-top">
+          <span class="sec-product-tag">L3 / L4 Network</span>
+          <h3 class="sec-product-title">Clean Pipe &ndash; Anti-DDoS</h3>
         </div>
-
-        <div class="service-card-body">
-          <div class="uk-grid uk-grid-large uk-child-width-1-2@m" uk-grid>
-            <div>
-              <div class="service-lead-content">
-                <span class="service-kicker">Network Perimeter Defense</span>
-                <h2 class="service-title">Maximize your network uptime and protect against multi-vector DDoS attacks</h2>
-                
-                <div class="service-description-box">
-                  <p class="service-text-highlight">
-                    Real-time automated mitigation of volumetric, protocol, and state-exhaustion DDoS attacks. Malicious traffic is scrubbed at the edge before it ever reaches your network boundary or data center transit.
-                  </p>
-                </div>
-
-                <div class="industry-section">
-                  <span class="industry-label">Target Industries</span>
-                  <div class="industry-tags-list">
-                    <span class="industry-tag">Financial Institutions</span>
-                    <span class="industry-tag">Internet Service Providers</span>
-                    <span class="industry-tag">E-Commerce &amp; Retail</span>
-                    <span class="industry-tag">Gaming &amp; Media</span>
-                    <span class="industry-tag">Government Portals</span>
-                  </div>
-                </div>
-
-                <div class="benefits-section">
-                  <span class="benefits-label">Key Capabilities</span>
-                  <ul class="benefits-list">
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Multi-terabit automated traffic scrubbing with sub-second time-to-mitigate</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Zero packet loss for legitimate traffic via intelligent flow inspection</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Comprehensive protection against SYN, UDP, ICMP floods, and amplification attacks</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>24x7x365 Security Operations Center (SOC) oversight and incident telemetry</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="action-buttons-group">
-                  <a routerLink="/product/cleanpipe_-_anti-ddos" class="btn-product-detail" aria-label="Explore Clean Pipe details">
-                    <span>Explore Solution</span>
-                    <span uk-icon="icon: chevron-right; ratio: 0.8"></span>
-                  </a>
-                  <a routerLink="/service-contact" class="btn-talk-expert" aria-label="Consult with security engineers">
-                    <span>Talk to an expert</span>
-                    <span uk-icon="icon: arrow-right; ratio: 0.9" class="btn-arrow"></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="accordion-container">
-                <span class="accordion-header-label">Mitigation Architecture</span>
-                <ul uk-accordion="collapsible: false; multiple: false">
-                  <li class="uk-open glass-accordion-item">
-                    <a class="uk-accordion-title" href>
-                      <span class="acc-title-text">Cloud Scrubbing &amp; BGP Flowspec Routing</span>
-                      <span uk-icon="icon: chevron-down; ratio: 0.9" class="acc-chevron"></span>
-                    </a>
-                    <div class="uk-accordion-content">
-                      <p>
-                        Traffic is dynamically redirected through our global scrubbing centers using BGP Anycast announcements. Attack vectors are neutralized at line rate, and clean data is seamlessly tunneled back to your origin.
-                      </p>
-                      <ul class="feature-bullets">
-                        <li>Always-On and On-Demand routing engagement models</li>
-                        <li>Real-time telemetry portal displaying attack bandwidth and vector breakdowns</li>
-                        <li>SLA guarantee for rapid anomaly detection and zero downstream congestion</li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="sec-product-desc">{{ 'sec.prod1.desc' | translate }}</p>
+        <a routerLink="/product/cleanpipe_-_anti-ddos" class="sec-product-link">
+          {{ 'sec.portfolio.explore' | translate }} &rarr;
+        </a>
       </article>
 
-      <!-- 2. Origin Protection -->
-      <article id="origin-protection" class="service-card-panel scroll-target">
-        <div class="service-banner-media">
-          <img src="/img/servicos/seguranca.jpeg" alt="Origin Protection Anti-DDoS" class="banner-img">
-          <div class="banner-gradient"></div>
-          <div class="banner-label-pill">
-            <span uk-icon="icon: server; ratio: 0.8"></span>
-            <span>Origin IP Masking &amp; Isolation</span>
-          </div>
+      <article class="sec-product-card">
+        <div class="sec-product-top">
+          <span class="sec-product-tag">Infrastructure Cloaking</span>
+          <h3 class="sec-product-title">Origin Protection</h3>
         </div>
-
-        <div class="service-card-body">
-          <div class="uk-grid uk-grid-large uk-child-width-1-2@m" uk-grid>
-            <div>
-              <div class="service-lead-content">
-                <span class="service-kicker">Infrastructure Cloaking</span>
-                <h2 class="service-title">Shield your origin IP addresses from discovery and direct hostile assaults</h2>
-                
-                <div class="service-description-box">
-                  <p class="service-text-highlight">
-                    Hide your production servers and origin IP addresses behind our globally distributed reverse proxy shield. Attackers cannot bypass edge security to strike your data center directly.
-                  </p>
-                </div>
-
-                <div class="industry-section">
-                  <span class="industry-label">Target Industries</span>
-                  <div class="industry-tags-list">
-                    <span class="industry-tag">Core Banking Services</span>
-                    <span class="industry-tag">Digital Payment Gateways</span>
-                    <span class="industry-tag">ERP &amp; Private Cloud Hosts</span>
-                    <span class="industry-tag">Healthcare Portals</span>
-                  </div>
-                </div>
-
-                <div class="benefits-section">
-                  <span class="benefits-label">Key Capabilities</span>
-                  <ul class="benefits-list">
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Total obfuscation of core hosting servers and datacenter IPs</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Automated blocking of bypass attempts with strict IP access control lists (ACLs)</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Reduced server compute burden by offloading edge TLS handshakes</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Seamless integration with existing load balancers and firewalls</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="action-buttons-group">
-                  <a routerLink="/product/origin_protection_-_anti-ddos" class="btn-product-detail" aria-label="Explore Origin Protection details">
-                    <span>Explore Solution</span>
-                    <span uk-icon="icon: chevron-right; ratio: 0.8"></span>
-                  </a>
-                  <a routerLink="/service-contact" class="btn-talk-expert" aria-label="Consult with security engineers">
-                    <span>Talk to an expert</span>
-                    <span uk-icon="icon: arrow-right; ratio: 0.9" class="btn-arrow"></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="accordion-container">
-                <span class="accordion-header-label">Cloaking Architecture</span>
-                <ul uk-accordion="collapsible: false; multiple: false">
-                  <li class="uk-open glass-accordion-item">
-                    <a class="uk-accordion-title" href>
-                      <span class="acc-title-text">Secure Edge Proxy Tunneling</span>
-                      <span uk-icon="icon: chevron-down; ratio: 0.9" class="acc-chevron"></span>
-                    </a>
-                    <div class="uk-accordion-content">
-                      <p>
-                        All incoming traffic must terminate at our Anycast edge nodes. Only authenticated, verified requests are relayed to your origin servers over private encrypted tunnels or direct cross-connects.
-                      </p>
-                      <ul class="feature-bullets">
-                        <li>Mutual TLS (mTLS) authentication between edge nodes and origin</li>
-                        <li>Automated origin rate-limiting preventing resource exhaustion</li>
-                        <li>Zero downtime transition with no renumbering of private IP spaces</li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="sec-product-desc">{{ 'sec.prod2.desc' | translate }}</p>
+        <a routerLink="/product/origin_protection_-_anti-ddos" class="sec-product-link">
+          {{ 'sec.portfolio.explore' | translate }} &rarr;
+        </a>
       </article>
 
-      <!-- 3. Application Protection -->
-      <article id="app-protection" class="service-card-panel scroll-target">
-        <div class="service-banner-media">
-          <img src="/img/servicos/cloud-services.png" alt="Application Protection WAF" class="banner-img">
-          <div class="banner-gradient"></div>
-          <div class="banner-label-pill">
-            <span uk-icon="icon: lock; ratio: 0.8"></span>
-            <span>Layer 7 WAF &amp; API Security</span>
-          </div>
+      <article class="sec-product-card">
+        <div class="sec-product-top">
+          <span class="sec-product-tag">Layer 7 WAF &amp; API</span>
+          <h3 class="sec-product-title">Application Protection</h3>
         </div>
-
-        <div class="service-card-body">
-          <div class="uk-grid uk-grid-large uk-child-width-1-2@m" uk-grid>
-            <div>
-              <div class="service-lead-content">
-                <span class="service-kicker">Web Application Firewall</span>
-                <h2 class="service-title">Defend critical APIs, portals, and web services from OWASP Top 10 vulnerabilities</h2>
-                
-                <div class="service-description-box">
-                  <p class="service-text-highlight">
-                    Intelligent Web Application Firewall (WAF) inspecting HTTP/HTTPS traffic to prevent SQL injection, cross-site scripting (XSS), credential stuffing, and malicious scraping before requests reach your code.
-                  </p>
-                </div>
-
-                <div class="industry-section">
-                  <span class="industry-label">Target Industries</span>
-                  <div class="industry-tags-list">
-                    <span class="industry-tag">FinTech &amp; Mobile Banking</span>
-                    <span class="industry-tag">Online Retail &amp; Marketplaces</span>
-                    <span class="industry-tag">Healthcare Records</span>
-                    <span class="industry-tag">SaaS Platforms</span>
-                  </div>
-                </div>
-
-                <div class="benefits-section">
-                  <span class="benefits-label">Key Capabilities</span>
-                  <ul class="benefits-list">
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Real-time blocking of SQLi, XSS, CSRF, and remote code execution exploits</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Behavioral bot management distinguishing human traffic from automated crawlers</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>OpenAPI / Swagger schema validation for REST &amp; GraphQL API protection</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Automated rule updates aligned with global threat intelligence feeds</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="action-buttons-group">
-                  <a routerLink="/product/application_protection_service" class="btn-product-detail" aria-label="Explore Application Protection details">
-                    <span>Explore Solution</span>
-                    <span uk-icon="icon: chevron-right; ratio: 0.8"></span>
-                  </a>
-                  <a routerLink="/service-contact" class="btn-talk-expert" aria-label="Consult with security engineers">
-                    <span>Talk to an expert</span>
-                    <span uk-icon="icon: arrow-right; ratio: 0.9" class="btn-arrow"></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="accordion-container">
-                <span class="accordion-header-label">Application Defense Tiers</span>
-                <ul uk-accordion="collapsible: false; multiple: false">
-                  <li class="uk-open glass-accordion-item">
-                    <a class="uk-accordion-title" href>
-                      <span class="acc-title-text">Managed Rulesets &amp; Zero-Day Virtual Patching</span>
-                      <span uk-icon="icon: chevron-down; ratio: 0.9" class="acc-chevron"></span>
-                    </a>
-                    <div class="uk-accordion-content">
-                      <p>
-                        Instantly neutralize newly discovered zero-day vulnerabilities in frameworks (Apache, Nginx, Spring, WordPress) without waiting for engineering release cycles.
-                      </p>
-                      <ul class="feature-bullets">
-                        <li>Ultra-low latency deep packet inspection (&lt; 2ms overhead)</li>
-                        <li>Custom regex and logic rule-builder for organization-specific workflows</li>
-                        <li>Compliance-ready event audit logging and SIEM integration (Splunk, Elastic)</li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="sec-product-desc">{{ 'sec.prod3.desc' | translate }}</p>
+        <a routerLink="/product/application_protection_service" class="sec-product-link">
+          {{ 'sec.portfolio.explore' | translate }} &rarr;
+        </a>
       </article>
 
-      <!-- 4. DNS Protection -->
-      <article id="dns-protection" class="service-card-panel scroll-target">
-        <div class="service-banner-media">
-          <img src="/img/servicos/cabelhaco-servicos.png" alt="DNS Protection Anycast Shield" class="banner-img">
-          <div class="banner-gradient"></div>
-          <div class="banner-label-pill">
-            <span uk-icon="icon: world; ratio: 0.8"></span>
-            <span>Authoritative Anycast DNS Shield</span>
-          </div>
+      <article class="sec-product-card">
+        <div class="sec-product-top">
+          <span class="sec-product-tag">Authoritative DNS</span>
+          <h3 class="sec-product-title">DNS Protection</h3>
         </div>
-
-        <div class="service-card-body">
-          <div class="uk-grid uk-grid-large uk-child-width-1-2@m" uk-grid>
-            <div>
-              <div class="service-lead-content">
-                <span class="service-kicker">Domain Resolution Resilience</span>
-                <h2 class="service-title">High-availability authoritative DNS resilient against DNS floods and poisoning</h2>
-                
-                <div class="service-description-box">
-                  <p class="service-text-highlight">
-                    Guarantees continuous 100% domain resolution uptime. Deployed across a global Anycast network to absorb NXDOMAIN storms, DNS reflection, and unauthorized hijacking attempts.
-                  </p>
-                </div>
-
-                <div class="industry-section">
-                  <span class="industry-label">Target Industries</span>
-                  <div class="industry-tags-list">
-                    <span class="industry-tag">Mission-Critical Web Portals</span>
-                    <span class="industry-tag">Financial Transactions</span>
-                    <span class="industry-tag">Corporate Domain Registrars</span>
-                    <span class="industry-tag">Telecommunications</span>
-                  </div>
-                </div>
-
-                <div class="benefits-section">
-                  <span class="benefits-label">Key Capabilities</span>
-                  <ul class="benefits-list">
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>100% authoritative DNS uptime SLA with Anycast global distribution</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Built-in DNSSEC cryptographic signing preventing cache poisoning and spoofing</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Instantaneous sub-second DNS record propagation across all continents</span>
-                    </li>
-                    <li>
-                      <span class="benefit-check" uk-icon="icon: check; ratio: 0.8"></span>
-                      <span>Smart geo-routing steering visitors to the nearest server origin</span>
-                    </li>
-                  </ul>
-                </div>
-
-                <div class="action-buttons-group">
-                  <a routerLink="/product/dns_protection_service" class="btn-product-detail" aria-label="Explore DNS Protection details">
-                    <span>Explore Solution</span>
-                    <span uk-icon="icon: chevron-right; ratio: 0.8"></span>
-                  </a>
-                  <a routerLink="/service-contact" class="btn-talk-expert" aria-label="Consult with security engineers">
-                    <span>Talk to an expert</span>
-                    <span uk-icon="icon: arrow-right; ratio: 0.9" class="btn-arrow"></span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <div class="accordion-container">
-                <span class="accordion-header-label">DNS Resolution Infrastructure</span>
-                <ul uk-accordion="collapsible: false; multiple: false">
-                  <li class="uk-open glass-accordion-item">
-                    <a class="uk-accordion-title" href>
-                      <span class="acc-title-text">Anycast Constellation &amp; DNSSEC</span>
-                      <span uk-icon="icon: chevron-down; ratio: 0.9" class="acc-chevron"></span>
-                    </a>
-                    <div class="uk-accordion-content">
-                      <p>
-                        A single IP address shared across dozens of international nodes routes queries to the topologically closest healthy server, dampening latency and neutralizing regional attacks.
-                      </p>
-                      <ul class="feature-bullets">
-                        <li>Automatic failover and health checking for primary/secondary nameservers</li>
-                        <li>Full support for IPv6 (AAAA records), ALIAS, and Apex CNAME flattening</li>
-                        <li>Granular query-rate limiting filtering rogue query storms</li>
-                      </ul>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </div>
+        <p class="sec-product-desc">{{ 'sec.prod4.desc' | translate }}</p>
+        <a routerLink="/product/dns_protection_service" class="sec-product-link">
+          {{ 'sec.portfolio.explore' | translate }} &rarr;
+        </a>
       </article>
+    </div>
+  </div>
+</section>
 
+<!-- 4. Threat Report Highlight Card -->
+<section id="threat-report" class="sec-report-section">
+  <div class="uk-container">
+    <div class="sec-report-card">
+      <div class="sec-report-left">
+        <div class="sec-cobrand-row">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="126"
+            height="28"
+            decoding="async"
+            class="sec-cobrand-logo" />
+          <span class="sec-cobrand-sep" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="sec-cobrand-logo" />
+        </div>
+
+        <h2 class="sec-report-title">{{ 'tr.report.title' | translate }}</h2>
+        <p class="sec-report-subtitle">{{ 'tr.report.subtitle' | translate }}</p>
+
+        <ul class="sec-report-points">
+          <li>{{ 'sec.report.point1' | translate }}</li>
+          <li>{{ 'sec.report.point2' | translate }}</li>
+          <li>{{ 'sec.report.point3' | translate }}</li>
+        </ul>
+      </div>
+
+      <div class="sec-report-right">
+        <button
+          type="button"
+          class="sec-btn-primary"
+          (click)="openReportPopup('security_highlight_card', 'en')">
+          {{ 'tr.banner.cta_en' | translate }}
+        </button>
+        <button
+          type="button"
+          class="sec-btn-secondary"
+          (click)="openReportPopup('security_highlight_card', 'pt')">
+          {{ 'tr.banner.cta_pt' | translate }}
+        </button>
+        <a routerLink="/security/report" class="sec-report-teaser-link">
+          {{ 'tr.banner.see_highlights' | translate }} &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Clickable 4-Step Defense-in-Depth Flow -->
+<section class="sec-defense-section">
+  <div class="uk-container">
+    <div class="sec-section-head">
+      <span class="sec-eyebrow">{{ 'sec.defense.eyebrow' | translate }}</span>
+      <h2 class="sec-section-title">{{ 'sec.defense.title' | translate }}</h2>
+      <p class="sec-section-desc">{{ 'sec.defense.desc' | translate }}</p>
+    </div>
+
+    <div class="sec-defense-steps" role="tablist" [attr.aria-label]="'sec.defense.title' | translate">
+      <button
+        type="button"
+        class="sec-step-btn"
+        [class.is-active]="activeLayer() === 0"
+        (click)="selectLayer(0)">
+        <span class="sec-step-num">01</span>
+        <span class="sec-step-name">DNS</span>
+      </button>
+      <button
+        type="button"
+        class="sec-step-btn"
+        [class.is-active]="activeLayer() === 1"
+        (click)="selectLayer(1)">
+        <span class="sec-step-num">02</span>
+        <span class="sec-step-name">Clean Pipe</span>
+      </button>
+      <button
+        type="button"
+        class="sec-step-btn"
+        [class.is-active]="activeLayer() === 2"
+        (click)="selectLayer(2)">
+        <span class="sec-step-num">03</span>
+        <span class="sec-step-name">Origin</span>
+      </button>
+      <button
+        type="button"
+        class="sec-step-btn"
+        [class.is-active]="activeLayer() === 3"
+        (click)="selectLayer(3)">
+        <span class="sec-step-num">04</span>
+        <span class="sec-step-name">Application</span>
+      </button>
+    </div>
+
+    <div class="sec-defense-detail">
+      @if (activeLayer() === 0) {
+        <div class="sec-defense-panel">
+          <h3>01 &middot; DNS Protection</h3>
+          <p>{{ 'sec.prod4.desc' | translate }}</p>
+          <a routerLink="/product/dns_protection_service" class="sec-product-link">
+            {{ 'sec.portfolio.explore' | translate }} &rarr;
+          </a>
+        </div>
+      }
+      @if (activeLayer() === 1) {
+        <div class="sec-defense-panel">
+          <h3>02 &middot; Clean Pipe &ndash; Anti-DDoS</h3>
+          <p>{{ 'sec.prod1.desc' | translate }}</p>
+          <a routerLink="/product/cleanpipe_-_anti-ddos" class="sec-product-link">
+            {{ 'sec.portfolio.explore' | translate }} &rarr;
+          </a>
+        </div>
+      }
+      @if (activeLayer() === 2) {
+        <div class="sec-defense-panel">
+          <h3>03 &middot; Origin Protection</h3>
+          <p>{{ 'sec.prod2.desc' | translate }}</p>
+          <a routerLink="/product/origin_protection_-_anti-ddos" class="sec-product-link">
+            {{ 'sec.portfolio.explore' | translate }} &rarr;
+          </a>
+        </div>
+      }
+      @if (activeLayer() === 3) {
+        <div class="sec-defense-panel">
+          <h3>04 &middot; Application Protection</h3>
+          <p>{{ 'sec.prod3.desc' | translate }}</p>
+          <a routerLink="/product/application_protection_service" class="sec-product-link">
+            {{ 'sec.portfolio.explore' | translate }} &rarr;
+          </a>
+        </div>
+      }
     </div>
   </div>
 </section>
 
 <app-ad2></app-ad2>
 <app-rodape></app-rodape>
+
+<app-threat-report-popup page="/security"></app-threat-report-popup>

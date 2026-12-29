@@ -1,0 +1,368 @@
+<!-- Floating Ad Launcher (7s countdown) -->
+@if (showLauncher()) {
+  <div
+    class="tr-launcher"
+    role="status"
+    aria-live="polite"
+    tabindex="0"
+    (click)="openFromLauncher()"
+    (keydown.enter)="openFromLauncher()"
+    (keydown.space)="openFromLauncher()"
+    [attr.aria-label]="'tr.launcher.aria' | translate: { seconds: countdown() }">
+    <button
+      type="button"
+      class="tr-launcher-close"
+      (click)="dismissLauncher($event)"
+      [attr.aria-label]="'tr.close' | translate">
+      &times;
+    </button>
+
+    <div class="tr-launcher-body">
+      <div class="tr-ring-wrap" aria-hidden="true">
+        <span class="tr-ring-spinner"></span>
+        <span class="tr-ring-count">{{ countdown() }}</span>
+      </div>
+
+      <div class="tr-launcher-copy">
+        <div class="tr-launcher-cobrand">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="86"
+            height="20"
+            decoding="async"
+            class="tr-cobrand-logo-sm" />
+          <span class="tr-cobrand-sep" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="tr-cobrand-logo-sm" />
+        </div>
+        <p class="tr-launcher-title">{{ 'tr.launcher.title' | translate }}</p>
+        <p class="tr-launcher-sub">
+          {{ 'tr.launcher.countdown' | translate: { seconds: countdown() } }}
+        </p>
+      </div>
+    </div>
+
+    <div class="tr-launcher-progress" aria-hidden="true">
+      <span
+        class="tr-launcher-progress-bar"
+        [style.animationDuration]="countdownSeconds + 's'"></span>
+    </div>
+  </div>
+}
+
+<!-- 3-Step Modal with Gaussian Blur Backdrop -->
+@if (isOpen()) {
+  <div
+    class="tr-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tr-modal-title"
+    (click)="close()">
+    <div class="tr-modal" (click)="$event.stopPropagation()">
+      <!-- Modal Header -->
+      <div class="tr-modal-header">
+        <div class="tr-modal-cobrand">
+          <img
+            src="/img/logo-tcng.png"
+            alt="TelCables Nigeria"
+            width="120"
+            height="28"
+            decoding="async"
+            class="tr-cobrand-logo" />
+          <span class="tr-cobrand-divider" aria-hidden="true"></span>
+          <img
+            src="/img/shields2africa-white.png"
+            alt="Shields2Africa"
+            width="500"
+            height="281"
+            decoding="async"
+            class="tr-cobrand-logo" />
+          <span class="tr-badge-pill">SHIELDS2AFRICA · 2026</span>
+        </div>
+
+        <button
+          type="button"
+          class="tr-modal-close"
+          (click)="close()"
+          [attr.aria-label]="'tr.close' | translate">
+          &times;
+        </button>
+      </div>
+
+      <!-- STEP 1: INTRO (No form) -->
+      @if (modalStep() === 'intro') {
+        <div class="tr-modal-body">
+          <p id="tr-modal-title" class="tr-modal-title">
+            {{ 'tr.report.title' | translate }}
+          </p>
+          <p class="tr-modal-subtitle">
+            {{ 'tr.report.subtitle' | translate }}
+          </p>
+          <p class="tr-modal-desc">
+            {{ 'tr.modal.intro_desc' | translate }}
+          </p>
+
+          <div class="tr-chips-grid">
+            <div class="tr-chip">
+              <span class="tr-chip-title">{{ 'tr.pillar1.title' | translate }}</span>
+              <span class="tr-chip-sub">{{ 'tr.pillar1.sub' | translate }}</span>
+            </div>
+            <div class="tr-chip">
+              <span class="tr-chip-title">{{ 'tr.pillar2.title' | translate }}</span>
+              <span class="tr-chip-sub">{{ 'tr.pillar2.sub' | translate }}</span>
+            </div>
+            <div class="tr-chip">
+              <span class="tr-chip-title">{{ 'tr.pillar3.title' | translate }}</span>
+              <span class="tr-chip-sub">{{ 'tr.pillar3.sub' | translate }}</span>
+            </div>
+          </div>
+
+          <ul class="tr-highlights-list">
+            <li>{{ 'tr.modal.highlight1' | translate }}</li>
+            <li>{{ 'tr.modal.highlight2' | translate }}</li>
+            <li>{{ 'tr.modal.highlight3' | translate }}</li>
+          </ul>
+
+          <div class="tr-lang-selector-row">
+            <span class="tr-lang-label">{{ 'tr.modal.select_edition' | translate }}</span>
+            <div class="tr-lang-pills" role="group" [attr.aria-label]="'tr.modal.select_edition' | translate">
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'en'"
+                (click)="selectLanguage('en')">
+                English (EN)
+              </button>
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'pt'"
+                (click)="selectLanguage('pt')">
+                Português (PT)
+              </button>
+            </div>
+          </div>
+
+          <div class="tr-modal-actions">
+            <button type="button" class="tr-btn-primary" (click)="proceedToForm()">
+              {{ 'tr.modal.cta_get_report' | translate: { lang: selectedLang().toUpperCase() } }}
+            </button>
+          </div>
+        </div>
+      }
+
+      <!-- STEP 2: FORM -->
+      @if (modalStep() === 'form') {
+        <div class="tr-modal-body">
+          <div class="tr-form-topbar">
+            <button type="button" class="tr-btn-back" (click)="backToIntro()">
+              &larr; {{ 'tr.modal.back' | translate }}
+            </button>
+
+            <div class="tr-lang-pills" role="group" [attr.aria-label]="'tr.modal.select_edition' | translate">
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'en'"
+                (click)="selectLanguage('en')">
+                EN
+              </button>
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'pt'"
+                (click)="selectLanguage('pt')">
+                PT
+              </button>
+            </div>
+          </div>
+
+          <p id="tr-modal-title" class="tr-modal-title tr-modal-title-sm">
+            {{ 'tr.form.heading' | translate }}
+          </p>
+          <p class="tr-modal-desc">
+            {{ 'tr.form.subheading' | translate: { lang: selectedLang().toUpperCase() } }}
+          </p>
+
+          <form class="tr-form" (ngSubmit)="submitLead()" novalidate>
+            <div class="tr-form-grid">
+              <div class="tr-field">
+                <label for="tr-fullName">
+                  {{ 'tr.form.full_name' | translate }} <span class="tr-req">*</span>
+                </label>
+                <input
+                  id="tr-fullName"
+                  name="fullName"
+                  type="text"
+                  [(ngModel)]="fullName"
+                  required
+                  [placeholder]="'tr.form.full_name_ph' | translate" />
+                @if (formSubmitted && fullName.trim().length < 2) {
+                  <span class="tr-field-err">{{ 'tr.form.err_required' | translate }}</span>
+                }
+              </div>
+
+              <div class="tr-field">
+                <label for="tr-email">
+                  {{ 'tr.form.email' | translate }} <span class="tr-req">*</span>
+                </label>
+                <input
+                  id="tr-email"
+                  name="email"
+                  type="email"
+                  [(ngModel)]="email"
+                  required
+                  [placeholder]="'tr.form.email_ph' | translate" />
+                @if (formSubmitted && !isEmailValid()) {
+                  <span class="tr-field-err">{{ 'tr.form.err_email' | translate }}</span>
+                }
+              </div>
+
+              <div class="tr-field">
+                <label for="tr-country">
+                  {{ 'tr.form.country' | translate }} <span class="tr-req">*</span>
+                </label>
+                <input
+                  id="tr-country"
+                  name="country"
+                  type="text"
+                  [(ngModel)]="country"
+                  required
+                  [placeholder]="'tr.form.country_ph' | translate" />
+                @if (formSubmitted && country.trim().length < 2) {
+                  <span class="tr-field-err">{{ 'tr.form.err_required' | translate }}</span>
+                }
+              </div>
+
+              <div class="tr-field">
+                <label for="tr-company">
+                  {{ 'tr.form.company' | translate }}
+                  <span class="tr-opt">({{ 'tr.form.optional' | translate }})</span>
+                </label>
+                <input
+                  id="tr-company"
+                  name="company"
+                  type="text"
+                  [(ngModel)]="company"
+                  [placeholder]="'tr.form.company_ph' | translate" />
+              </div>
+
+              <div class="tr-field">
+                <label for="tr-role">
+                  {{ 'tr.form.role' | translate }}
+                  <span class="tr-opt">({{ 'tr.form.optional' | translate }})</span>
+                </label>
+                <input
+                  id="tr-role"
+                  name="role"
+                  type="text"
+                  [(ngModel)]="role"
+                  [placeholder]="'tr.form.role_ph' | translate" />
+              </div>
+
+              <div class="tr-field">
+                <label for="tr-phone">
+                  {{ 'tr.form.phone' | translate }}
+                  <span class="tr-opt">({{ 'tr.form.optional' | translate }})</span>
+                </label>
+                <input
+                  id="tr-phone"
+                  name="phone"
+                  type="tel"
+                  [(ngModel)]="phone"
+                  [placeholder]="'tr.form.phone_ph' | translate" />
+              </div>
+            </div>
+
+            <div class="tr-consent-row">
+              <label class="tr-checkbox-label">
+                <input
+                  type="checkbox"
+                  name="consent"
+                  [(ngModel)]="consent"
+                  required />
+                <span>
+                  {{ 'tr.form.consent_prefix' | translate }}
+                  <a routerLink="/privacypolicy" (click)="close()" class="tr-privacy-link">
+                    {{ 'tr.form.privacy_policy' | translate }}
+                  </a>.
+                  <span class="tr-req">*</span>
+                </span>
+              </label>
+              @if (formSubmitted && !consent) {
+                <span class="tr-field-err">{{ 'tr.form.err_consent' | translate }}</span>
+              }
+            </div>
+
+            @if (submitError()) {
+              <p class="tr-submit-err">{{ submitError() }}</p>
+            }
+
+            <div class="tr-modal-actions">
+              <button
+                type="submit"
+                class="tr-btn-primary"
+                [disabled]="isSubmitting()">
+                @if (isSubmitting()) {
+                  {{ 'tr.form.submitting' | translate }}
+                } @else {
+                  {{ 'tr.form.submit' | translate }}
+                }
+              </button>
+            </div>
+          </form>
+        </div>
+      }
+
+      <!-- STEP 3: SUCCESS -->
+      @if (modalStep() === 'success') {
+        <div class="tr-modal-body tr-success-body">
+          <div class="tr-success-icon" aria-hidden="true">&#10003;</div>
+          <p id="tr-modal-title" class="tr-modal-title">
+            {{ 'tr.success.title' | translate }}
+          </p>
+          <p class="tr-modal-desc">
+            {{ 'tr.success.desc' | translate }}
+          </p>
+
+          <div class="tr-lang-selector-row tr-lang-center">
+            <div class="tr-lang-pills" role="group" [attr.aria-label]="'tr.modal.select_edition' | translate">
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'en'"
+                (click)="selectLanguage('en')">
+                English (EN)
+              </button>
+              <button
+                type="button"
+                class="tr-lang-pill"
+                [class.is-active]="selectedLang() === 'pt'"
+                (click)="selectLanguage('pt')">
+                Português (PT)
+              </button>
+            </div>
+          </div>
+
+          <div class="tr-modal-actions tr-modal-actions-center">
+            <a
+              class="tr-btn-primary tr-btn-link"
+              [href]="activeDownloadUrl()"
+              target="_blank"
+              rel="noopener noreferrer"
+              download
+              (click)="trackDownload()">
+              {{ 'tr.success.download_btn' | translate: { lang: selectedLang().toUpperCase() } }}
+            </a>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+}

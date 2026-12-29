@@ -7,10 +7,12 @@
 /bazel-out
 
 # Variables
-# Environment files
+# Environment files (never commit real credentials)
 .env
 .env.*
+.secrets.env
 src/environments/environment.prod.ts
+src/environments/environment.development.ts
 .env.local
 # Node
 /node_modules

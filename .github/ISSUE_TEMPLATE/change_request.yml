@@ -1,0 +1,105 @@
+name: Change request
+description: Record a controlled production change (ISO/IEC 27001 A.8.32, ISO 9001 8.5.6)
+title: "CHG: "
+labels: ["change-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for any change that reaches production. The issue is the
+        change record: it must contain the risk, rollback and verification plan
+        **before** the pull request is merged.
+
+        Credential changes must also follow `docs/CREDENTIALS_MIGRATION_PLAYBOOK.md`.
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What is changing and why?
+      placeholder: "Example: move Firebase/Auth0/EmailJS values out of source and generate environment.prod.ts from Actions secrets."
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Affected systems, files, workflows, users and providers.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      options:
+        - Low
+        - Medium
+        - High
+        - Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: risk_detail
+    attributes:
+      label: Risk and blast radius
+      description: What can break, who is affected, and how will you detect it?
+    validations:
+      required: true
+
+  - type: textarea
+    id: rollback
+    attributes:
+      label: Rollback plan
+      description: Exact steps, previous commit/tag, and expected time to restore.
+    validations:
+      required: true
+
+  - type: textarea
+    id: verification
+    attributes:
+      label: Verification plan
+      description: CI checks, post-deploy smoke test, and manual checks.
+      placeholder: |
+        - [ ] `build` check green
+        - [ ] deploy run green
+        - [ ] live bundle served as JavaScript
+        - [ ] deep link returns 200
+        - [ ] app data call works
+        - [ ] browser console clean
+    validations:
+      required: true
+
+  - type: textarea
+    id: credentials
+    attributes:
+      label: Credentials impact
+      description: List secret **names** only (never values), rotation status and residual actions.
+      placeholder: |
+        Secrets added/updated: ...
+        Rotation completed: yes/no
+        Residual actions: ...
+    validations:
+      required: false
+
+  - type: input
+    id: approver
+    attributes:
+      label: Approver
+      description: The reviewer who authorizes this change (must differ from the implementer).
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmations
+      options:
+        - label: I will open a pull request that links this issue (`Closes #<n>`).
+          required: true
+        - label: I will not put secret values in this issue, the PR, commits or workflow logs.
+          required: true
+        - label: I have documented a rollback.
+          required: true

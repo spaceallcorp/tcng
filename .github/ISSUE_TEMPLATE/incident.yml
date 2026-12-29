@@ -1,0 +1,69 @@
+name: Incident / nonconformity
+description: Record a production incident and its corrective action (ISO 9001 8.7, 10.2)
+title: "INC: "
+labels: ["incident"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form when production is degraded, a deploy fails, or a
+        nonconformity is found. If the incident requires a code change, open a
+        `CHG:` change request and link it here.
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact
+      description: What is broken, since when, and who is affected?
+    validations:
+      required: true
+
+  - type: textarea
+    id: timeline
+    attributes:
+      label: Timeline (UTC)
+      description: Detection, acknowledgement, mitigation, resolution.
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Run URLs, commit SHAs, logs, screenshots, monitoring alerts. Never paste secrets.
+    validations:
+      required: true
+
+  - type: textarea
+    id: root_cause
+    attributes:
+      label: Root cause
+      description: Technical and process cause. Say "unknown" until confirmed.
+    validations:
+      required: true
+
+  - type: textarea
+    id: corrective_action
+    attributes:
+      label: Corrective action
+      description: What prevents recurrence? Link the `CHG:` issue and PR.
+    validations:
+      required: true
+
+  - type: textarea
+    id: residual_risk
+    attributes:
+      label: Residual risk and follow-up
+      description: Remaining exposure, owner and due date.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: confirmation
+    attributes:
+      label: Confirmations
+      options:
+        - label: No secret values are included in this issue.
+          required: true
+        - label: A linked change request exists if code must change.
+          required: false

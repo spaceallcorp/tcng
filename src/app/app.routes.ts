@@ -70,6 +70,11 @@ export const routes: Routes = [
     component: SegurancaComponent, 
     title: 'Cybersecurity & DDoS Protection Solutions | TelCables Nigeria' 
   },
+  {
+    path: 'security/report',
+    loadComponent: () => import('./paginas/security-report/security-report.component').then(m => m.SecurityReportComponent),
+    title: 'Africa Cybersecurity Report — DDoS Attacks 2026 | TelCables Nigeria'
+  },
   { 
     path: 'contact', 
     component: ContactoComponent, 
